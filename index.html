@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Guess the Number Game</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f0f0;
+      display: flex;
+      height: 100vh;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+    }
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      text-align: center;
+      width: 300px;
+    }
+    input[type="number"] {
+      padding: 10px;
+      font-size: 16px;
+      width: 100px;
+      margin-right: 10px;
+    }
+    button {
+      padding: 10px 15px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .message {
+      margin-top: 20px;
+      font-size: 18px;
+      min-height: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Guess the Number!</h2>
+    <p>I'm thinking of a number between 1 and 20.</p>
+    <input type="number" id="guessInput" min="1" max="20" />
+    <button id="guessBtn">Guess</button>
+    <div class="message" id="message"></div>
+    <div id="attempts"></div>
+  </div>
+
+  <script>
+    const numberToGuess = Math.floor(Math.random() * 20) + 1;
+    let attempts = 0;
+
+    const guessInput = document.getElementById('guessInput');
+    const guessBtn = document.getElementById('guessBtn');
+    const message = document.getElementById('message');
+    const attemptsDisplay = document.getElementById('attempts');
+
+    guessBtn.addEventListener('click', () => {
+      const guess = Number(guessInput.value);
+      attempts++;
+
+      if (!guess || guess < 1 || guess > 20) {
+        message.textContent = 'Please enter a number between 1 and 20.';
+        return;
+      }
+
+      if (guess < numberToGuess) {
+        message.textContent = 'Too low! Try again.';
+      } else if (guess > numberToGuess) {
+        message.textContent = 'Too high! Try again.';
+      } else {
+        message.textContent = `🎉 Congratulations! You guessed the number in ${attempts} attempts!`;
+        guessBtn.disabled = true;
+        guessInput.disabled = true;
+      }
+
+      attemptsDisplay.textContent = `Attempts: ${attempts}`;
+      guessInput.value = '';
+      guessInput.focus();
+    });
+  </script>
+</body>
+</html>
